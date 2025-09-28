@@ -1,0 +1,23 @@
+@use '../../styles/mixins' as *;
+@use '../../styles/variables' as *;
+.comics-page {
+  padding: 2rem 0;
+}
+.comics-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+.comics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.pagination-container {
+  margin-top: $spacing-12;
+  
+  @include mobile-only {
+    margin-top: $spacing-8;
+  }
+}

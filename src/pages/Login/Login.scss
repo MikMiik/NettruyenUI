@@ -1,0 +1,109 @@
+
+@use '../../styles/variables.scss' as *;
+@use '../../styles/mixins.scss' as *;
+
+  .back-btn {
+    background: none;
+    border: none;
+    color: $primary;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    transition: color 0.2s;
+    &:hover {
+      color: $accent;
+    }
+  }
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .login-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(25, 118, 210, 0.10);
+    padding: 2.5rem 2.2rem 2rem 2.2rem;
+  min-width: 420px;
+  max-width: 520px;
+  width: 100%;
+    h1 {
+      color: $primary;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: $font-bold;
+    }
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      max-width: 400px;
+      margin: 0 auto;
+      .input-group {
+        display: flex;
+        align-items: center;
+        background: #f5faff;
+        border: 1px solid $border-color;
+        border-radius: $radius;
+        padding: 0.1rem 0.7rem;
+        .input-icon {
+          font-size: 1.2rem;
+          color: $primary;
+          margin-right: 0.5rem;
+        }
+        input {
+          border: none;
+          background: transparent;
+          outline: none;
+          font-size: 1rem;
+          padding: 0.8rem 0.2rem;
+          width: 100%;
+          color: $text-primary;
+        }
+      }
+      button {
+        background: $primary;
+        color: #fff;
+        border-radius: $radius;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        font-weight: $font-bold;
+        border: none;
+        cursor: pointer;
+        margin-top: 0.5rem;
+        box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+        transition: background 0.2s;
+        &:hover {
+          background: $primary-dark;
+        }
+      }
+    }
+    .login-helper {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 1rem;
+      color: $text-secondary;
+      a {
+        color: $accent;
+        margin-left: 0.5em;
+        text-decoration: underline;
+        font-weight: 600;
+        &:hover {
+          color: $primary;
+        }
+      }
+    }
+  }
+}
+
+.field-error {
+  color: red;
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}

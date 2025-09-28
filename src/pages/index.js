@@ -1,0 +1,9 @@
+export { default as Home } from "./Home/Home";
+export { default as ComicDetail } from "./ComicDetail/ComicDetail";
+export { default as ChapterReader } from "./ChapterReader/ChapterReader";
+export { default as Genre } from "./Genre/Genre";
+export { default as Author } from "./Author/Author";
+export { default as Profile } from "./Profile/Profile";
+export { default as Login } from "./Login/Login";
+export { default as Register } from "./Register/Register";
+export { default as NotFound } from "./NotFound/NotFound";

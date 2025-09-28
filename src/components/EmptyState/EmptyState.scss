@@ -1,0 +1,18 @@
+@use '../../styles/variables.scss' as *;
+@use '../../styles/mixins.scss' as *;
+
+.empty-state {
+  @include flex-center;
+  flex-direction: column;
+  padding: 2rem 0;
+  color: $text-secondary;
+  .empty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: $primary;
+  }
+  .empty-text {
+    font-size: 1.1rem;
+    font-weight: $font-bold;
+  }
+}

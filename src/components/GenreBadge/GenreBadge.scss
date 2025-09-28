@@ -1,0 +1,13 @@
+@use '../../styles/variables.scss' as *;
+@use '../../styles/mixins.scss' as *;
+
+.genre-badge {
+  display: inline-block;
+  background: $accent;
+  color: #fff;
+  border-radius: $radius;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: $font-bold;
+  margin-right: 0.25rem;
+}

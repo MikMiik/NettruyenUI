@@ -1,0 +1,15 @@
+@use '../../styles/variables.scss' as *;
+@use '../../styles/mixins.scss' as *;
+
+.comment-section {
+  margin-top: 2rem;
+  h2 {
+    color: $primary;
+    margin-bottom: 1rem;
+  }
+  .comment-list {
+    border: 1px solid $border-color;
+    border-radius: $radius;
+    background: $bg-secondary;
+  }
+}

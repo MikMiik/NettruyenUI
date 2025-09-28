@@ -1,0 +1,158 @@
+@use '../../styles/variables.scss' as *;
+@use '../../styles/mixins.scss' as *;
+
+.comic-detail {
+  display: flex;
+  flex-direction: column;
+
+  .main-detail-layout {
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+  }
+
+  .main-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .related-sidebar {
+    width: 240px;
+    min-width: 200px;
+    max-width: 280px;
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: $primary;
+      margin-bottom: 1rem;
+    }
+    .related-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .related-card {
+      box-shadow: 0 2px 8px rgba(25, 118, 210, 0.07);
+      border-radius: $radius;
+      background: white;
+      border: 1px solid $border-light;
+      overflow: hidden;
+      padding: 0;
+      .comic-cover-container {
+        background: $background-light;
+        .comic-cover {
+          object-fit: contain;
+          width: auto;
+          margin: auto;
+        }
+      }
+      .comic-info {
+        padding: 0.7rem 0.8rem 0.6rem 0.8rem;
+        .comic-title {
+          font-size: 1rem;
+          font-weight: 600;
+          color: $primary;
+          margin-bottom: 0.2rem;
+          line-height: 1.2;
+        }
+        .comic-meta {
+          font-size: 0.92em;
+          color: $text-secondary;
+          .views {
+            color: $accent;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+  }
+  .detail-header {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    .cover {
+      width: 180px;
+      border-radius: $radius;
+      box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+    }
+    .info {
+      flex: 1;
+      h1 {
+        color: $primary;
+        margin-bottom: 0.5rem;
+      }
+      .genres {
+        margin-bottom: 1rem;
+      }
+      .meta-row {
+        display: flex;
+        gap: 1.2rem;
+        align-items: center;
+        margin-bottom: 0.7rem;
+        font-size: 1rem;
+        .status {
+          color: $success;
+          font-weight: 600;
+        }
+        .views {
+          color: $accent;
+          font-weight: 500;
+          display: flex;
+          align-items: center;
+          gap: 0.2em;
+        }
+        .likes {
+          color: #ce1e1e;
+          font-weight: 500;
+          display: flex;
+          align-items: center;
+          gap: 0.2em;
+        }
+        .like-btn {
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 0;
+          margin-right: 6px;
+          vertical-align: middle;
+          display: flex;
+          align-items: center;
+        }
+        .star-icon {
+          color: #aaa;
+          font-size: 22px;
+          transition: color 0.2s;
+        }
+        .star-icon.liked {
+          color: #FFD700;
+        }
+        .like-count {
+          color: #FFD700;
+          font-weight: 600;
+          margin-left: 2px;
+          font-size: 18px;
+          transition: color 0.2s;
+        }
+      }
+    }
+  }
+
+  .description-block {
+    margin-bottom: 2rem;
+    .desc-label {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: $primary;
+      margin-bottom: 0.5rem;
+    }
+    .description {
+      color: $text-secondary;
+      line-height: 1.7;
+      font-size: 1rem;
+      background: $background-light;
+      border-radius: $radius;
+      padding: 1.1rem 1.2rem;
+      white-space: pre-line;
+    }
+  }
+}

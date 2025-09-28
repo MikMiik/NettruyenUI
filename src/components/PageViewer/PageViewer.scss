@@ -1,0 +1,15 @@
+@use '../../styles/variables.scss' as *;
+@use '../../styles/mixins.scss' as *;
+
+.page-viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  .page-img {
+    width: 100%;
+    max-width: 600px;
+    border-radius: $radius;
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+    background: $bg-secondary;
+  }
+}

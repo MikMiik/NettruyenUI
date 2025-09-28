@@ -1,0 +1,97 @@
+@use '../../styles/variables.scss' as *;
+@use '../../styles/mixins.scss' as *;
+
+  .back-btn {
+    background: none;
+    border: none;
+    color: $primary;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    transition: color 0.2s;
+    &:hover {
+      color: $accent;
+    }
+  }
+
+// ...existing code...
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .register-card {
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 6px 32px rgba(25, 118, 210, 0.13);
+    padding: 3.2rem 2.8rem 2.5rem 2.8rem;
+  min-width: 480px;
+  max-width: 520px;
+  width: 100%;
+  h1 {
+      color: $primary;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: $font-bold;
+    }
+    .register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      max-width: 400px;
+      margin: 0 auto;
+      .input-group {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        background: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+    
+      }
+      button {
+        background: $primary;
+        color: #fff;
+        border-radius: $radius;
+        padding: 1rem 1.5rem;
+        font-size: 1.18rem;
+        font-weight: $font-bold;
+        border: none;
+        cursor: pointer;
+        margin-top: 0.7rem;
+        box-shadow: 0 3px 12px rgba(25, 118, 210, 0.10);
+        transition: 'background' 0.2s;
+        &:hover {
+          background: $primary-dark;
+        }
+      }
+    }
+    .register-helper {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 1.13rem;
+      color: $text-secondary;
+      a {
+        color: $accent;
+        margin-left: 0.7em;
+        text-decoration: underline;
+        font-weight: 600;
+        &:hover {
+          color: $primary;
+        }
+      }
+    }
+  }
+}
+
+.field-error {
+  color: $error;
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}

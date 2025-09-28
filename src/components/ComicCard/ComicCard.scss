@@ -1,0 +1,236 @@
+@use '../../styles/variables.scss' as *;
+@use '../../styles/mixins.scss' as *;
+
+
+.comic-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid $border-light;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+    .comic-cover {
+      transform: scale(1.05);
+    }
+
+    .comic-overlay {
+      opacity: 1;
+    }
+  }
+
+  .comic-cover-container {
+    position: relative;
+    overflow: hidden;
+    background: $background-light;
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0 22px 22px 0;
+        border-color: transparent $accent transparent transparent;
+      }
+
+    .comic-cover {
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      display: block;
+      line-height: 0;
+      margin-bottom: 0;
+    }
+    }
+
+    .comic-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.4) 0%,
+        transparent 40%,
+        transparent 60%,
+        rgba(0, 0, 0, 0.5) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1rem;
+
+      .status-badge {
+        align-self: flex-start;
+        padding: 0.25rem 0.5rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: white;
+
+        &.ongoing {
+          background: linear-gradient(135deg, $success, #10b981);
+        }
+
+        &.completed {
+          background: linear-gradient(135deg, $primary, $primary-dark);
+        }
+      }
+
+      .rating {
+        align-self: flex-end;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 0.25rem 0.5rem;
+        border-radius: 8px;
+        color: white;
+        font-size: 0.85rem;
+        font-weight: 500;
+
+        .star {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+
+  .comic-info {
+    padding: 1.25rem;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1 1 auto;
+
+    .comic-title {
+      color: $text-primary;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .comic-author {
+      color: $text-secondary;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .comic-genres {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .comic-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.85rem;
+      color: $text-secondary;
+      margin-top: auto;
+
+      .views {
+        color: $accent;
+        font-weight: 500;
+      }
+
+      .last-chapter {
+        color: $primary;
+        font-weight: 500;
+      }
+
+      .updated-at {
+        color: $success;
+      }
+    }
+  }
+
+  // Featured variant
+  .featured {
+    min-width: 200px;
+    .comic-cover-container {
+      .comic-cover {
+        object-fit: contain; 
+        object-position: center;
+        max-height: 180px;
+      }
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0 22px 22px 0;
+        border-color: transparent $accent transparent transparent;
+      }
+    }
+    .comic-info {
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      .comic-title {
+        font-size: 1.05rem;
+        color: $primary;
+      }
+      .comic-meta {
+        background: $background-light;
+        padding: 0.5rem;
+        border-radius: 7px;
+        margin-top: auto;
+        font-size: 0.92em;
+      }
+    }
+  }
+
+  // Standard variant (compact)
+  .standard {
+    .comic-info {
+      padding: 1rem;
+
+      .comic-title {
+        font-size: 1rem;
+      }
+
+      .comic-genres {
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+
+  // Mobile responsive
+  @include mobile {
+    .comic-info {
+      padding: 1rem;
+      .comic-title {
+        font-size: 1rem;
+      }
+    }
+    .featured .comic-info .comic-title {
+      font-size: 1.1rem;
+    }
+  }
+// removed unmatched closing brace

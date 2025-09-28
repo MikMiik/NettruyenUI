@@ -1,0 +1,13 @@
+@use '../../styles/variables.scss' as *;
+@use '../../styles/mixins.scss' as *;
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #e3f0ff 0%, #f8fafc 100%);
+  .main-content {
+    flex: 1;
+    padding: 2rem 2rem;
+  }
+}

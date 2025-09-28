@@ -1,0 +1,7 @@
+.fallbackImage {
+  object-fit: cover;
+  border-radius: unset;
+  background: #f3f4f6;
+  transition: filter 0.2s;
+  filter: brightness(0.98);
+}
