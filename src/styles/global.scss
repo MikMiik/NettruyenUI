@@ -6,15 +6,23 @@
   margin: 0;
   padding: 0;
 }
+
 html {
   line-height: 1.15;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+  
+  @include mobile {
+    font-size: 14px;
+  }
 }
+
 html, body {
   scroll-behavior: smooth;
 }
+
 body {
   margin: 0;
   font-family: $font-sans;
@@ -23,14 +31,19 @@ body {
   line-height: 1.5;
   color: $text-primary;
   background-color: linear-gradient(135deg, #e3f0ff 0%, #f8fafc 100%);
+  overflow-x: hidden;
 }
+
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
   color: $text-primary;
 }
+
 h1 { @include heading-1; }
 h2 { @include heading-2; }
 h3 { @include heading-3; }
+h4 { @include heading-4; }
+
 a {
   color: $primary;
   text-decoration: none;
@@ -39,6 +52,7 @@ a {
     color: $primary-dark;
   }
 }
+
 button {
   font-family: inherit;
   cursor: pointer;
@@ -50,7 +64,44 @@ button {
   padding: 0.5rem 1.25rem;
   font-size: 1rem;
   transition: background 0.2s;
+  
+  @include mobile {
+    padding: 0.4rem 1rem;
+    font-size: 0.9375rem;
+  }
+  
   &:hover {
     background: $primary-dark;
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Container class for consistent spacing
+.container {
+  @include container;
+}
+
+// Utility classes for responsive display
+.hide-mobile {
+  @include mobile {
+    display: none !important;
+  }
+}
+
+.hide-tablet {
+  @include tablet {
+    display: none !important;
+  }
+}
+
+.show-mobile {
+  display: none !important;
+  
+  @include mobile {
+    display: block !important;
   }
 }

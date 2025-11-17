@@ -1,50 +1,99 @@
 @use '../../styles/variables.scss' as *;
 @use '../../styles/mixins.scss' as *;
 
-  .back-btn {
-    background: none;
-    border: none;
-    color: $primary;
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 0.3em;
-    transition: color 0.2s;
-    &:hover {
-      color: $accent;
-    }
+.back-btn {
+  background: none;
+  border: none;
+  color: $primary;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  transition: color 0.2s;
+
+  @include mobile {
+    font-size: 0.9375rem;
+    margin-bottom: 1rem;
   }
 
-// ...existing code...
+  &:hover {
+    color: $accent;
+  }
+}
+
 .register-page {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 1rem;
+
+  @include mobile {
+    padding: 0.5rem;
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+
   .register-card {
     background: #fff;
     border-radius: 22px;
     box-shadow: 0 6px 32px rgba(25, 118, 210, 0.13);
     padding: 3.2rem 2.8rem 2.5rem 2.8rem;
-  min-width: 480px;
-  max-width: 520px;
-  width: 100%;
-  h1 {
+    min-width: 480px;
+    max-width: 520px;
+    width: 100%;
+
+    @include tablet {
+      min-width: 380px;
+      padding: 2.5rem 2rem 2rem 2rem;
+      border-radius: 18px;
+    }
+
+    @include mobile {
+      min-width: unset;
+      padding: 1.75rem 1.5rem 1.5rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(25, 118, 210, 0.10);
+    }
+
+    h1 {
       color: $primary;
       margin-bottom: 1rem;
       text-align: center;
       font-size: 2.5rem;
       font-weight: $font-bold;
+
+      @include tablet {
+        font-size: 2rem;
+        margin-bottom: 0.875rem;
+      }
+
+      @include mobile {
+        font-size: 1.625rem;
+        margin-bottom: 0.75rem;
+      }
     }
+
     .register-form {
       display: flex;
       flex-direction: column;
       gap: 1.2rem;
       max-width: 400px;
       margin: 0 auto;
+
+      @include tablet {
+        gap: 1rem;
+        max-width: 360px;
+      }
+
+      @include mobile {
+        gap: 0.875rem;
+        max-width: 100%;
+      }
+
       .input-group {
         display: flex;
         flex-direction: row;
@@ -53,8 +102,8 @@
         border: none;
         border-radius: 0;
         padding: 0;
-    
       }
+
       button {
         background: $primary;
         color: #fff;
@@ -66,22 +115,47 @@
         cursor: pointer;
         margin-top: 0.7rem;
         box-shadow: 0 3px 12px rgba(25, 118, 210, 0.10);
-        transition: 'background' 0.2s;
+        transition: background 0.2s;
+
+        @include tablet {
+          padding: 0.875rem 1.25rem;
+          font-size: 1.0625rem;
+        }
+
+        @include mobile {
+          padding: 0.75rem 1.125rem;
+          font-size: 1rem;
+          margin-top: 0.5rem;
+        }
+
         &:hover {
           background: $primary-dark;
         }
       }
     }
+
     .register-helper {
       margin-top: 2rem;
       text-align: center;
       font-size: 1.13rem;
       color: $text-secondary;
+
+      @include tablet {
+        margin-top: 1.5rem;
+        font-size: 1rem;
+      }
+
+      @include mobile {
+        margin-top: 1.25rem;
+        font-size: 0.9375rem;
+      }
+
       a {
         color: $accent;
         margin-left: 0.7em;
         text-decoration: underline;
         font-weight: 600;
+
         &:hover {
           color: $primary;
         }
@@ -94,4 +168,8 @@
   color: $error;
   font-size: 1rem;
   margin-top: 0.25rem;
+
+  @include mobile {
+    font-size: 0.875rem;
+  }
 }

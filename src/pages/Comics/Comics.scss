@@ -1,21 +1,60 @@
 @use '../../styles/mixins' as *;
 @use '../../styles/variables' as *;
+
 .comics-page {
   padding: 2rem 0;
+  
+  @include tablet {
+    padding: 1.5rem 0;
+  }
+  
+  @include mobile {
+    padding: 1rem 0;
+  }
 }
+
 .comics-title {
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
+  color: $primary;
+  
+  @include tablet {
+    font-size: 1.75rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  @include mobile {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
 }
+
 .comics-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
+  
+  @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
 }
+
 .pagination-container {
   margin-top: $spacing-12;
+  
+  @include tablet {
+    margin-top: $spacing-6;
+  }
   
   @include mobile-only {
     margin-top: $spacing-8;

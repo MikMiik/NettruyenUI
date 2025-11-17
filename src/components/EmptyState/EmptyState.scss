@@ -2,17 +2,161 @@
 @use '../../styles/mixins.scss' as *;
 
 .empty-state {
-  @include flex-center;
-  flex-direction: column;
-  padding: 2rem 0;
-  color: $text-secondary;
-  .empty-icon {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: $primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 3rem 2rem;
+
+  @include tablet {
+    min-height: 350px;
+    padding: 2.5rem 1.5rem;
   }
-  .empty-text {
-    font-size: 1.1rem;
-    font-weight: $font-bold;
+
+  @include mobile {
+    min-height: 300px;
+    padding: 2rem 1rem;
+  }
+
+  .empty-content {
+    text-align: center;
+    max-width: 500px;
+    animation: fadeIn 0.5s ease-out;
+
+    @include mobile {
+      max-width: 100%;
+    }
+  }
+
+  .empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), rgba(167, 139, 250, 0.05));
+    border-radius: 50%;
+    color: $accent;
+
+    @include tablet {
+      width: 120px;
+      height: 120px;
+      margin-bottom: 1.25rem;
+    }
+
+    @include mobile {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 1rem;
+    }
+
+    svg {
+      width: 80px;
+      height: 80px;
+      opacity: 0.8;
+
+      @include tablet {
+        width: 70px;
+        height: 70px;
+      }
+
+      @include mobile {
+        width: 60px;
+        height: 60px;
+      }
+    }
+
+    // If custom icon (emoji or image)
+    font-size: 4rem;
+    
+    @include tablet {
+      font-size: 3.5rem;
+    }
+
+    @include mobile {
+      font-size: 3rem;
+    }
+  }
+
+  .empty-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: 0.75rem;
+
+    @include tablet {
+      font-size: 1.375rem;
+    }
+
+    @include mobile {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  .empty-message {
+    font-size: 1rem;
+    color: $text-secondary;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+
+    @include tablet {
+      font-size: 0.9375rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @include mobile {
+      font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  .empty-action {
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: $radius;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      background: $primary;
+      color: white;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+
+      @include tablet {
+        padding: 0.65rem 1.75rem;
+        font-size: 0.9375rem;
+      }
+
+      @include mobile {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.875rem;
+      }
+
+      &:hover {
+        background: $primary-dark;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

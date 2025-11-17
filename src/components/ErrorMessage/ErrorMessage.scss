@@ -1,0 +1,202 @@
+@use '../../styles/variables.scss' as *;
+@use '../../styles/mixins.scss' as *;
+
+.error-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 2rem;
+
+  @include mobile {
+    min-height: 300px;
+    padding: 1.5rem;
+  }
+
+  .error-content {
+    text-align: center;
+    max-width: 500px;
+    animation: fadeInUp 0.5s ease-out;
+
+    @include mobile {
+      max-width: 100%;
+    }
+  }
+
+  .error-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+    border-radius: 50%;
+    color: $error;
+    animation: pulse 2s ease-in-out infinite;
+
+    @include tablet {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 1.25rem;
+    }
+
+    @include mobile {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 1rem;
+    }
+
+    svg {
+      width: 60px;
+      height: 60px;
+
+      @include tablet {
+        width: 50px;
+        height: 50px;
+      }
+
+      @include mobile {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  }
+
+  .error-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: 0.75rem;
+
+    @include tablet {
+      font-size: 1.5rem;
+    }
+
+    @include mobile {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  .error-description {
+    font-size: 1.0625rem;
+    color: $text-secondary;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+
+    @include tablet {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @include mobile {
+      font-size: 0.9375rem;
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  .error-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    @include mobile {
+      gap: 0.75rem;
+      flex-direction: column;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: $radius;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+
+      @include tablet {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.9375rem;
+      }
+
+      @include mobile {
+        width: 100%;
+        justify-content: center;
+        padding: 0.6rem 1rem;
+        font-size: 0.875rem;
+      }
+
+      svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+
+        @include mobile {
+          width: 18px;
+          height: 18px;
+        }
+      }
+
+      &.btn-primary {
+        background: $primary;
+        color: white;
+        box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+
+        &:hover {
+          background: $primary-dark;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
+
+      &.btn-secondary {
+        background: $bg-secondary;
+        color: $text-primary;
+        border: 2px solid $border-color;
+
+        &:hover {
+          background: $bg-primary;
+          border-color: $primary;
+          color: $primary;
+          transform: translateY(-2px);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+

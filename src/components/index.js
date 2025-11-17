@@ -6,6 +6,7 @@ export { default as ChapterList } from "./ChapterList/ChapterList";
 export { default as PageViewer } from "./PageViewer/PageViewer";
 export { default as AuthorInfo } from "./AuthorInfo/AuthorInfo";
 export { default as EmptyState } from "./EmptyState/EmptyState";
+export { default as ErrorMessage } from "./ErrorMessage/ErrorMessage";
 export { default as Button } from "./Button/Button";
 export { default as Input } from "./Input/Input";
 export { default as Pagination } from "./Pagination/Pagination";

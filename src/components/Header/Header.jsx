@@ -7,14 +7,13 @@ import { useSelector, useDispatch } from "react-redux";
 import { removeCurrentUser } from "@/features/auth/authSlice";
 import { logout } from "@/services/authService";
 
-// Demo user giả lập (chỉ dùng nếu chưa có user từ redux)
-
 const Header = () => {
   const currentUser = useSelector((state) => state.auth?.currentUser);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifications, setNotifications] = useState(
     currentUser?.notifications || []
   );
@@ -23,6 +22,7 @@ const Header = () => {
   const notifBtnRef = useRef(null);
   const userDropdownRef = useRef(null);
   const userBtnRef = useRef(null);
+  const mobileMenuRef = useRef(null);
 
   useEffect(() => {
     if (!notifOpen) return;
@@ -60,6 +60,23 @@ const Header = () => {
     };
   }, [dropdownOpen]);
 
+  // Close mobile menu when clicking outside
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    function handleClickOutside(event) {
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(event.target)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [mobileMenuOpen]);
+
   const handleLogout = async () => {
     const refreshToken = localStorage.getItem("refreshToken");
     if (refreshToken) {
@@ -74,7 +91,12 @@ const Header = () => {
     }
     setDropdownOpen(false);
     setNotifOpen(false);
+    setMobileMenuOpen(false);
     navigate("/");
+  };
+
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
   };
 
   return (
@@ -83,7 +105,22 @@ const Header = () => {
         <Link to="/" className="logo">
           NettruyenUI
         </Link>
-        <nav className="nav" style={{ alignItems: "center", gap: "1.2rem" }}>
+
+        {/* Mobile menu toggle button */}
+        <button
+          className="mobile-menu-toggle"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle menu"
+        >
+          {mobileMenuOpen ? "✕" : "☰"}
+        </button>
+
+        {/* Navigation */}
+        <nav
+          ref={mobileMenuRef}
+          className={`nav${mobileMenuOpen ? " mobile-open" : ""}`}
+          style={{ alignItems: "center", gap: "1.2rem" }}
+        >
           {/* Thông báo */}
           {currentUser ? (
             <div style={{ position: "relative", display: "inline-block" }}>
@@ -198,6 +235,7 @@ const Header = () => {
                     textDecoration: "none",
                     color: "inherit",
                   }}
+                  onClick={closeMobileMenu}
                 >
                   Trang cá nhân
                 </Link>
@@ -209,6 +247,7 @@ const Header = () => {
                     textDecoration: "none",
                     color: "inherit",
                   }}
+                  onClick={closeMobileMenu}
                 >
                   Cài đặt
                 </Link>
@@ -230,11 +269,12 @@ const Header = () => {
               </div>
             </div>
           ) : (
-            <div style={{ display: "flex", gap: 8 }}>
+            <div className="auth-buttons" style={{ display: "flex", gap: 8 }}>
               <Link
                 to="/login"
                 className="nav-item"
                 style={{ fontWeight: 600 }}
+                onClick={closeMobileMenu}
               >
                 Đăng nhập
               </Link>
@@ -242,6 +282,7 @@ const Header = () => {
                 to="/register"
                 className="nav-item"
                 style={{ fontWeight: 600 }}
+                onClick={closeMobileMenu}
               >
                 Đăng ký
               </Link>

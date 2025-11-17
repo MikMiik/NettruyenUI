@@ -1,50 +1,99 @@
-
 @use '../../styles/variables.scss' as *;
 @use '../../styles/mixins.scss' as *;
 
-  .back-btn {
-    background: none;
-    border: none;
-    color: $primary;
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 0.3em;
-    transition: color 0.2s;
-    &:hover {
-      color: $accent;
-    }
+.back-btn {
+  background: none;
+  border: none;
+  color: $primary;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  transition: color 0.2s;
+
+  @include mobile {
+    font-size: 0.9375rem;
+    margin-bottom: 1rem;
   }
+
+  &:hover {
+    color: $accent;
+  }
+}
 
 .login-page {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 1rem;
+
+  @include mobile {
+    padding: 0.5rem;
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+
   .login-card {
     background: #fff;
     border-radius: 18px;
     box-shadow: 0 4px 24px rgba(25, 118, 210, 0.10);
     padding: 2.5rem 2.2rem 2rem 2.2rem;
-  min-width: 420px;
-  max-width: 520px;
-  width: 100%;
+    min-width: 420px;
+    max-width: 520px;
+    width: 100%;
+
+    @include tablet {
+      min-width: 360px;
+      padding: 2rem 1.75rem 1.75rem 1.75rem;
+      border-radius: 16px;
+    }
+
+    @include mobile {
+      min-width: unset;
+      padding: 1.5rem 1.25rem 1.25rem 1.25rem;
+      border-radius: 14px;
+      box-shadow: 0 2px 16px rgba(25, 118, 210, 0.08);
+    }
+
     h1 {
       color: $primary;
       margin-bottom: 2rem;
       text-align: center;
       font-size: 2rem;
       font-weight: $font-bold;
+
+      @include tablet {
+        font-size: 1.75rem;
+        margin-bottom: 1.75rem;
+      }
+
+      @include mobile {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
     }
+
     .login-form {
       display: flex;
       flex-direction: column;
       gap: 1.2rem;
       max-width: 400px;
       margin: 0 auto;
+
+      @include tablet {
+        gap: 1rem;
+        max-width: 360px;
+      }
+
+      @include mobile {
+        gap: 0.875rem;
+        max-width: 100%;
+      }
+
       .input-group {
         display: flex;
         align-items: center;
@@ -52,11 +101,22 @@
         border: 1px solid $border-color;
         border-radius: $radius;
         padding: 0.1rem 0.7rem;
+
+        @include mobile {
+          padding: 0.1rem 0.5rem;
+        }
+
         .input-icon {
           font-size: 1.2rem;
           color: $primary;
           margin-right: 0.5rem;
+
+          @include mobile {
+            font-size: 1.1rem;
+            margin-right: 0.4rem;
+          }
         }
+
         input {
           border: none;
           background: transparent;
@@ -65,8 +125,19 @@
           padding: 0.8rem 0.2rem;
           width: 100%;
           color: $text-primary;
+
+          @include tablet {
+            font-size: 0.9375rem;
+            padding: 0.75rem 0.2rem;
+          }
+
+          @include mobile {
+            font-size: 0.875rem;
+            padding: 0.7rem 0.15rem;
+          }
         }
       }
+
       button {
         background: $primary;
         color: #fff;
@@ -79,21 +150,46 @@
         margin-top: 0.5rem;
         box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
         transition: background 0.2s;
+
+        @include tablet {
+          padding: 0.7rem 0.9rem;
+          font-size: 0.9375rem;
+        }
+
+        @include mobile {
+          padding: 0.65rem 0.875rem;
+          font-size: 0.875rem;
+          margin-top: 0.4rem;
+        }
+
         &:hover {
           background: $primary-dark;
         }
       }
     }
+
     .login-helper {
       margin-top: 1.5rem;
       text-align: center;
       font-size: 1rem;
       color: $text-secondary;
+
+      @include tablet {
+        margin-top: 1.25rem;
+        font-size: 0.9375rem;
+      }
+
+      @include mobile {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+      }
+
       a {
         color: $accent;
         margin-left: 0.5em;
         text-decoration: underline;
         font-weight: 600;
+
         &:hover {
           color: $primary;
         }
@@ -106,4 +202,8 @@
   color: red;
   font-size: 1rem;
   margin-top: 0.25rem;
+
+  @include mobile {
+    font-size: 0.875rem;
+  }
 }
